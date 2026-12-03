@@ -44,3 +44,23 @@ class TestScores(unittest.TestCase):
         scores = scores_chart.fetch_scores("http://localhost:1/nope.json")
         self.assertEqual(len(scores), 10)
         self.assertEqual(scores[0]["name"], "Asha")
+
+
+class TestCsvImport(unittest.TestCase):
+    def test_read_users(self):
+        users = csv_import.read_users(os.path.join(ROOT, "data", "users.csv"))
+        self.assertEqual(len(users), 5)
+        self.assertEqual(users[0], ("Asha Verma", "asha.verma@example.com"))
+
+    def test_save_is_idempotent(self):
+        users = csv_import.read_users(os.path.join(ROOT, "data", "users.csv"))
+        with tempfile.TemporaryDirectory() as tmp:
+            db = os.path.join(tmp, "test.db")
+            first = csv_import.save_users(users, db)
+            second = csv_import.save_users(users, db)
+            self.assertEqual(first, 5)
+            self.assertEqual(second, 0)
+            conn = sqlite3.connect(db)
+            count = conn.execute("SELECT COUNT(*) FROM users").fetchone()[0]
+            conn.close()
+            self.assertEqual(count, 5)
