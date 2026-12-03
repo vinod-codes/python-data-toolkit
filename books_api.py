@@ -79,3 +79,25 @@ def show_books(db_file):
         book_id, title, author, year = row
         print(f"{book_id:<4}{title[:43]:<45}{author[:23]:<25}{year if year else '-':<6}")
     print(f"\nTotal books stored: {len(rows)}")
+
+
+def main():
+    parser = argparse.ArgumentParser(
+        description="Fetch books from the Open Library API into SQLite."
+    )
+    parser.add_argument("--query", default="python programming",
+                        help="search words for the book API")
+    parser.add_argument("--limit", type=int, default=10,
+                        help="how many books to fetch (default: 10)")
+    parser.add_argument("--db", default="books.db",
+                        help="SQLite file to write (default: books.db)")
+    args = parser.parse_args()
+
+    books = fetch_books(args.query, args.limit)
+    print(f"Got {len(books)} books from the API.")
+    save_books(books, args.db)
+    show_books(args.db)
+
+
+if __name__ == "__main__":
+    main()
