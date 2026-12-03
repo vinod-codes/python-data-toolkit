@@ -39,3 +39,8 @@ class TestScores(unittest.TestCase):
             scores = json.load(f)
         self.assertEqual(len(scores), 10)
         self.assertAlmostEqual(scores_chart.average_score(scores), 80.1)
+
+    def test_fetch_falls_back_to_local_file(self):
+        scores = scores_chart.fetch_scores("http://localhost:1/nope.json")
+        self.assertEqual(len(scores), 10)
+        self.assertEqual(scores[0]["name"], "Asha")
