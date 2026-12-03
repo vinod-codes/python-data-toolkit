@@ -63,3 +63,19 @@ def save_books(books, db_file):
     conn.commit()
     conn.close()
     print(f"Saved {len(books)} books to {db_file}.")
+
+
+def show_books(db_file):
+    """Read the books back from the database and print them."""
+    conn = sqlite3.connect(db_file)
+    cur = conn.cursor()
+    rows = cur.execute(
+        "SELECT id, title, author, year FROM books ORDER BY id"
+    ).fetchall()
+    conn.close()
+    print(f"\n{'ID':<4}{'Title':<45}{'Author':<25}{'Year':<6}")
+    print("-" * 82)
+    for row in rows:
+        book_id, title, author, year = row
+        print(f"{book_id:<4}{title[:43]:<45}{author[:23]:<25}{year if year else '-':<6}")
+    print(f"\nTotal books stored: {len(rows)}")
