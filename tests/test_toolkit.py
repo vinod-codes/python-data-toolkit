@@ -33,3 +33,9 @@ class TestScores(unittest.TestCase):
             {"name": "C", "subject": "Maths", "score": 70},
         ]
         self.assertAlmostEqual(scores_chart.average_score(scores), 80.0)
+
+    def test_average_of_bundled_sample(self):
+        with open(os.path.join(ROOT, "data", "students_scores.json")) as f:
+            scores = json.load(f)
+        self.assertEqual(len(scores), 10)
+        self.assertAlmostEqual(scores_chart.average_score(scores), 80.1)
