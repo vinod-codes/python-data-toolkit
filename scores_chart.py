@@ -45,3 +45,9 @@ def fetch_scores(url):
         print("Source: local file", LOCAL_FILE)
         with open(LOCAL_FILE, encoding="utf-8") as f:
             return json.load(f)
+
+
+def average_score(scores):
+    """Return the average of all scores."""
+    total = sum(item["score"] for item in scores)
+    return total / len(scores)
