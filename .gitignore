@@ -1,0 +1,3 @@
+*.db
+/scores_chart.png
+__pycache__/
