@@ -64,3 +64,26 @@ class TestCsvImport(unittest.TestCase):
             count = conn.execute("SELECT COUNT(*) FROM users").fetchone()[0]
             conn.close()
             self.assertEqual(count, 5)
+
+
+class TestBooksApi(unittest.TestCase):
+    def test_save_and_read_back(self):
+        books = [
+            {"title": "Test Book One", "author": "Author A", "year": 2020},
+            {"title": "Test Book Two", "author": "Author B", "year": None},
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            db = os.path.join(tmp, "test.db")
+            books_api.save_books(books, db)
+            conn = sqlite3.connect(db)
+            rows = conn.execute(
+                "SELECT title, author, year FROM books ORDER BY id"
+            ).fetchall()
+            conn.close()
+            self.assertEqual(len(rows), 2)
+            self.assertEqual(rows[0], ("Test Book One", "Author A", 2020))
+            self.assertEqual(rows[1][2], None)
+
+
+if __name__ == "__main__":
+    unittest.main()
