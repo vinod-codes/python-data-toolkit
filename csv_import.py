@@ -32,3 +32,26 @@ def read_users(csv_file):
             if name and email:
                 users.append((name, email))
     return users
+
+
+def save_users(users, db_file):
+    """Insert the users into SQLite. Returns the number of new rows."""
+    conn = sqlite3.connect(db_file)
+    cur = conn.cursor()
+    cur.execute(
+        "CREATE TABLE IF NOT EXISTS users ("
+        "  id INTEGER PRIMARY KEY AUTOINCREMENT,"
+        "  name TEXT NOT NULL,"
+        "  email TEXT NOT NULL UNIQUE"
+        ")"
+    )
+    new_rows = 0
+    for name, email in users:
+        cur.execute(
+            "INSERT OR IGNORE INTO users (name, email) VALUES (?, ?)",
+            (name, email),
+        )
+        new_rows += cur.rowcount
+    conn.commit()
+    conn.close()
+    return new_rows
