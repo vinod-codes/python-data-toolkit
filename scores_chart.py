@@ -59,3 +59,25 @@ def text_chart(scores):
     for item in scores:
         bar = "#" * (item["score"] // 2)
         print(f"{item['name']:<10} | {bar} {item['score']}")
+
+
+def image_chart(scores, output):
+    """Save a bar chart image with matplotlib. Returns True on success."""
+    try:
+        import matplotlib
+        matplotlib.use("Agg")
+        import matplotlib.pyplot as plt
+    except ImportError:
+        return False
+    names = [item["name"] for item in scores]
+    values = [item["score"] for item in scores]
+    plt.figure()
+    plt.bar(names, values)
+    plt.xlabel("Student")
+    plt.ylabel("Score")
+    plt.title("Student Test Scores")
+    plt.tight_layout()
+    plt.savefig(output)
+    plt.close()
+    print(f"Bar chart saved to {output}.")
+    return True
