@@ -36,3 +36,30 @@ def fetch_books(query, limit):
         year = doc.get("first_publish_year")  # may be missing
         books.append({"title": title, "author": authors[0], "year": year})
     return books
+
+
+def save_books(books, db_file):
+    """Store the books in a local SQLite database.
+
+    The table is rebuilt on every run, so re-running never makes
+    duplicate rows.
+    """
+    conn = sqlite3.connect(db_file)
+    cur = conn.cursor()
+    cur.execute("DROP TABLE IF EXISTS books")
+    cur.execute(
+        "CREATE TABLE books ("
+        "  id INTEGER PRIMARY KEY AUTOINCREMENT,"
+        "  title TEXT NOT NULL,"
+        "  author TEXT NOT NULL,"
+        "  year INTEGER"
+        ")"
+    )
+    for book in books:
+        cur.execute(
+            "INSERT INTO books (title, author, year) VALUES (?, ?, ?)",
+            (book["title"], book["author"], book["year"]),
+        )
+    conn.commit()
+    conn.close()
+    print(f"Saved {len(books)} books to {db_file}.")
