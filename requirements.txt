@@ -1,0 +1,4 @@
+# Only matplotlib is needed, and only for the chart image in scores_chart.py.
+# Everything else uses the Python standard library.
+# Without matplotlib, scores_chart.py prints a text bar chart instead.
+matplotlib>=3.6
