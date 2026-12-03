@@ -81,3 +81,28 @@ def image_chart(scores, output):
     plt.close()
     print(f"Bar chart saved to {output}.")
     return True
+
+
+def main():
+    parser = argparse.ArgumentParser(
+        description="Average student test scores and draw a bar chart."
+    )
+    parser.add_argument("--url", default=DEFAULT_URL,
+                        help="URL of the scores JSON file")
+    parser.add_argument("--output", default="scores_chart.png",
+                        help="where to save the chart (default: scores_chart.png)")
+    args = parser.parse_args()
+
+    scores = fetch_scores(args.url)
+    print(f"\n{len(scores)} students loaded.")
+    for item in scores:
+        print(f"  {item['name']:<10} {item['subject']:<12} {item['score']}")
+    avg = average_score(scores)
+    print(f"\nAverage score: {avg:.1f} out of 100")
+    if not image_chart(scores, args.output):
+        print("matplotlib is not installed, so no image chart.")
+        text_chart(scores)
+
+
+if __name__ == "__main__":
+    main()
