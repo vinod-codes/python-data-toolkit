@@ -55,3 +55,18 @@ def save_users(users, db_file):
     conn.commit()
     conn.close()
     return new_rows
+
+
+def show_users(db_file):
+    """Print every user stored in the database."""
+    conn = sqlite3.connect(db_file)
+    cur = conn.cursor()
+    rows = cur.execute(
+        "SELECT id, name, email FROM users ORDER BY id"
+    ).fetchall()
+    conn.close()
+    print(f"\n{'ID':<4}{'Name':<20}{'Email'}")
+    print("-" * 50)
+    for row in rows:
+        print(f"{row[0]:<4}{row[1]:<20}{row[2]}")
+    print(f"\nTotal users stored: {len(rows)}")
