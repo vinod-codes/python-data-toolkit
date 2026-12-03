@@ -51,3 +51,11 @@ def average_score(scores):
     """Return the average of all scores."""
     total = sum(item["score"] for item in scores)
     return total / len(scores)
+
+
+def text_chart(scores):
+    """Print a simple text bar chart (used when matplotlib is missing)."""
+    print("\nBar chart (text):")
+    for item in scores:
+        bar = "#" * (item["score"] // 2)
+        print(f"{item['name']:<10} | {bar} {item['score']}")
