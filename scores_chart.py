@@ -1,0 +1,47 @@
+#!/usr/bin/env python3
+"""Student scores: average and bar chart.
+
+Fetches a dataset of students' test scores, calculates the
+average score, and draws a bar chart of the scores.
+
+Note on the data source: no free public API publishes student
+test scores, so this tool fetches a small sample scores file over
+HTTP from a public URL, with a bundled copy as a fallback. The
+file shape is: [{"name": ..., "subject": ..., "score": ...}].
+Swap --url for any endpoint that returns the same shape.
+
+Usage:
+    python3 scores_chart.py
+    python3 scores_chart.py --output my_chart.png
+    python3 scores_chart.py --url https://example.com/scores.json
+
+Uses only the Python standard library, except matplotlib for the
+chart image. Without matplotlib, a text bar chart is printed
+instead.
+"""
+
+import argparse
+import json
+import os
+import urllib.request
+
+DEFAULT_URL = (
+    "https://raw.githubusercontent.com/vinod-codes/"
+    "python-data-toolkit/main/data/students_scores.json"
+)
+LOCAL_FILE = os.path.join("data", "students_scores.json")
+
+
+def fetch_scores(url):
+    """Fetch the scores over HTTP; fall back to the bundled file."""
+    try:
+        print("Fetching scores from:", url)
+        with urllib.request.urlopen(url, timeout=30) as response:
+            data = json.loads(response.read().decode("utf-8"))
+        print("Source: public URL.")
+        return data
+    except Exception as e:
+        print(f"Could not fetch from the URL ({e}).")
+        print("Source: local file", LOCAL_FILE)
+        with open(LOCAL_FILE, encoding="utf-8") as f:
+            return json.load(f)
