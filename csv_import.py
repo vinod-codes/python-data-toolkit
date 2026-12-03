@@ -70,3 +70,25 @@ def show_users(db_file):
     for row in rows:
         print(f"{row[0]:<4}{row[1]:<20}{row[2]}")
     print(f"\nTotal users stored: {len(rows)}")
+
+
+def main():
+    parser = argparse.ArgumentParser(
+        description="Import users from a CSV file into SQLite."
+    )
+    parser.add_argument("--csv", default=DEFAULT_CSV,
+                        help="CSV file to read (default: data/users.csv)")
+    parser.add_argument("--db", default="users.db",
+                        help="SQLite file to write (default: users.db)")
+    args = parser.parse_args()
+
+    users = read_users(args.csv)
+    print(f"Read {len(users)} users from {args.csv}.")
+    new_rows = save_users(users, args.db)
+    print(f"Inserted {new_rows} new rows into {args.db} "
+          "(0 means all were already stored).")
+    show_users(args.db)
+
+
+if __name__ == "__main__":
+    main()
