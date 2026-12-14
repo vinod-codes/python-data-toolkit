@@ -1,3 +1,11 @@
 *.db
 /scores_chart.png
 __pycache__/
+
+# Secrets / environment (never commit real credentials)
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+.pytest_cache/
